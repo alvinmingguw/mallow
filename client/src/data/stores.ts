@@ -1,0 +1,138 @@
+export interface Store {
+  id: string;
+  mallId: string;
+  name: string;
+  category: string;
+  floor: string;
+  unit: string;
+  image: string;
+  description: string;
+  openingHours: string;
+  rating: number;
+  promotionIds: string[];
+  tags: string[];
+  phone: string;
+}
+
+export const stores: Store[] = [
+  {
+    id: "s1",
+    mallId: "m1",
+    name: "H&M",
+    category: "Fashion",
+    floor: "Floor 2",
+    unit: "L2-25",
+    image: "/images/store-hm.png",
+    description: "Global fashion retailer offering on-trend clothing and accessories for men, women, and children at great prices.",
+    openingHours: "10:00 - 22:00",
+    rating: 4.3,
+    promotionIds: ["p1", "p6"],
+    tags: ["Fashion", "Casual", "Affordable"],
+    phone: "+62 21 2345 6789",
+  },
+  {
+    id: "s2",
+    mallId: "m1",
+    name: "Starbucks Reserve",
+    category: "F&B",
+    floor: "Ground Floor",
+    unit: "GF-05",
+    image: "/images/store-coffee.png",
+    description: "Premium Starbucks Reserve location featuring exclusive single-origin coffees, artisan beverages and specialty food.",
+    openingHours: "07:00 - 23:00",
+    rating: 4.7,
+    promotionIds: ["p2"],
+    tags: ["Coffee", "Cafe", "Premium"],
+    phone: "+62 21 2345 6790",
+  },
+  {
+    id: "s3",
+    mallId: "m1",
+    name: "Apple Store",
+    category: "Electronics",
+    floor: "Floor 3",
+    unit: "L3-10",
+    image: "/images/store-tech.png",
+    description: "Official Apple retail store offering the full range of Apple products, accessories, and expert Genius Bar support.",
+    openingHours: "10:00 - 22:00",
+    rating: 4.8,
+    promotionIds: ["p7"],
+    tags: ["Technology", "Electronics", "Gadgets"],
+    phone: "+62 21 2345 6791",
+  },
+  {
+    id: "s4",
+    mallId: "m2",
+    name: "Zara",
+    category: "Fashion",
+    floor: "Floor 1",
+    unit: "L1-15",
+    image: "/images/store-hm.png",
+    description: "Spanish fashion brand offering the latest trends in clothing, footwear, accessories, and beauty products.",
+    openingHours: "10:00 - 22:00",
+    rating: 4.4,
+    promotionIds: ["p3"],
+    tags: ["Fashion", "Trendy", "European"],
+    phone: "+62 21 5775 1234",
+  },
+  {
+    id: "s5",
+    mallId: "m2",
+    name: "Starbucks",
+    category: "F&B",
+    floor: "Ground Floor",
+    unit: "GF-02",
+    image: "/images/store-coffee.png",
+    description: "Your favorite coffeehouse serving handcrafted beverages, food items, and whole bean coffees.",
+    openingHours: "07:00 - 22:00",
+    rating: 4.5,
+    promotionIds: ["p2"],
+    tags: ["Coffee", "Snacks", "Beverages"],
+    phone: "+62 21 5775 1235",
+  },
+  {
+    id: "s6",
+    mallId: "m3",
+    name: "Uniqlo",
+    category: "Fashion",
+    floor: "Floor 2",
+    unit: "L2-30",
+    image: "/images/store-hm.png",
+    description: "Japanese casual wear brand known for high-quality basics, innovative fabrics, and timeless designs.",
+    openingHours: "10:00 - 22:00",
+    rating: 4.6,
+    promotionIds: ["p4", "p8"],
+    tags: ["Fashion", "Casual", "Japanese"],
+    phone: "+62 21 5695 4321",
+  },
+  {
+    id: "s7",
+    mallId: "m3",
+    name: "Samsung Experience Store",
+    category: "Electronics",
+    floor: "Floor 3",
+    unit: "L3-05",
+    image: "/images/store-tech.png",
+    description: "Official Samsung store showcasing the latest smartphones, tablets, TVs, and home appliances.",
+    openingHours: "10:00 - 22:00",
+    rating: 4.4,
+    promotionIds: ["p5"],
+    tags: ["Technology", "Samsung", "Gadgets"],
+    phone: "+62 21 5695 4322",
+  },
+  {
+    id: "s8",
+    mallId: "m4",
+    name: "Kopi Kenangan",
+    category: "F&B",
+    floor: "Ground Floor",
+    unit: "GF-08",
+    image: "/images/store-coffee.png",
+    description: "Indonesia's beloved coffee chain offering affordable, delicious local coffee drinks and snacks.",
+    openingHours: "08:00 - 21:00",
+    rating: 4.3,
+    promotionIds: ["p9"],
+    tags: ["Coffee", "Indonesian", "Affordable"],
+    phone: "+62 21 7511 9876",
+  },
+];
