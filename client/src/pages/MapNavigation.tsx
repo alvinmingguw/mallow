@@ -122,7 +122,7 @@ export default function MapNavigation() {
   return (
     <div className="h-full flex flex-col bg-background">
       {/* Top Bar */}
-      <div className="bg-card border-b border-card-border px-4 pt-10 pb-3 z-40">
+      <div className="bg-card border-b border-card-border px-4 pt-10 pb-5 z-40">
         <div className="flex items-center gap-3 mb-3">
           <Link href="/">
             <button data-testid="button-back-map" className="w-9 h-9 bg-muted rounded-[12px] flex items-center justify-center flex-shrink-0">

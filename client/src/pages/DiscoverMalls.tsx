@@ -32,7 +32,7 @@ export default function DiscoverMalls() {
   return (
     <div className="mobile-scroll overflow-y-auto h-full bg-background">
       {/* Header */}
-      <div className="bg-card border-b border-card-border px-4 pt-10 pb-4 sticky top-0 z-40">
+      <div className="bg-card border-b border-card-border px-4 pt-10 pb-6 sticky top-0 z-40">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h1 className="text-[18px] font-bold text-foreground">Discover Malls</h1>
