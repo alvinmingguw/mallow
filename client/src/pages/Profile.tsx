@@ -161,7 +161,7 @@ export default function Profile() {
       </div>
 
       {/* Stats */}
-      <div className="mx-4 -mt-5 bg-card rounded-[20px] shadow-md p-4 grid grid-cols-3 gap-4">
+      <div className="mx-4 mt-4 bg-card rounded-[20px] shadow-md p-4 grid grid-cols-3 gap-4">
         {[
           { label: "Vouchers", value: activeVouchers.length },
           { label: "Bookings", value: parkingHistory.length },
