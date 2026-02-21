@@ -67,8 +67,8 @@ export default function Home() {
         </button>
       </div>
 
-      {/* Quick Actions — white card floating over header */}
-      <div className="mx-4 -mt-4 bg-card rounded-[20px] shadow-md p-4">
+      {/* Quick Actions — white card below header with gap */}
+      <div className="mx-4 mt-4 bg-card rounded-[20px] shadow-md p-4">
         <div className="grid grid-cols-4 gap-2">
           {quickActions.map(({ icon: Icon, label, bg, href, testId }) => (
             <Link key={label} href={href} data-testid={testId} className="flex flex-col items-center gap-2">
