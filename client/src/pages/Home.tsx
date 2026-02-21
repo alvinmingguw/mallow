@@ -38,8 +38,8 @@ export default function Home() {
       <div className="header-gradient px-4 pt-12 pb-6 relative">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/30 flex-shrink-0 bg-white/10">
-              <img src={malligenceLogo} alt="Malligence" className="w-full h-full object-contain" />
+            <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-white/30 flex-shrink-0 bg-white">
+              <img src={malligenceLogo} alt="Malligence" className="w-full h-full object-cover" />
             </div>
             <div>
               <p className="text-white/70 text-xs font-medium">Good morning,</p>
