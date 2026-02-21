@@ -51,15 +51,33 @@ const mapRooms: { id: string; x: number; y: number; w: number; h: number; label:
   { id: "l2-9", x: 68, y: 63, w: 27, h: 22, label: "Starbucks L2", type: "fnb", floor: "L2" },
 
   // Floor 3
-  { id: "l3-1", x: 5, y: 5, w: 27, h: 22, label: "Apple Store", type: "tech", floor: "L3" },
-  { id: "l3-2", x: 37, y: 5, w: 26, h: 22, label: "L3 Atrium", type: "common", floor: "L3" },
-  { id: "l3-3", x: 68, y: 5, w: 27, h: 22, label: "Miniso", type: "lifestyle", floor: "L3" },
-  { id: "l3-4", x: 5, y: 33, w: 22, h: 24, label: "Samsung", type: "tech", floor: "L3" },
-  { id: "l3-5", x: 32, y: 33, w: 36, h: 24, label: "L3 Corridor", type: "common", floor: "L3" },
-  { id: "l3-6", x: 73, y: 33, w: 22, h: 24, label: "JD Sports", type: "sports", floor: "L3" },
-  { id: "l3-7", x: 5, y: 63, w: 27, h: 22, label: "Gramedia", type: "lifestyle", floor: "L3" },
-  { id: "l3-8", x: 37, y: 63, w: 26, h: 22, label: "Food Area L3", type: "fnb", floor: "L3" },
-  { id: "l3-9", x: 68, y: 63, w: 27, h: 22, label: "XXI Cinema", type: "lifestyle", floor: "L3" },
+  { id: "l3-1", x: 5, y: 5, w: 27, h: 21, label: "Apple Store", type: "tech", floor: "L3" },
+  { id: "l3-2", x: 37, y: 5, w: 26, h: 21, label: "L3 Atrium", type: "common", floor: "L3" },
+  { id: "l3-3", x: 68, y: 5, w: 27, h: 21, label: "Miniso", type: "lifestyle", floor: "L3" },
+  { id: "l3-4", x: 5, y: 31, w: 22, h: 23, label: "Samsung", type: "tech", floor: "L3" },
+  { id: "l3-5", x: 32, y: 31, w: 36, h: 23, label: "L3 Corridor", type: "common", floor: "L3" },
+  { id: "l3-6", x: 73, y: 31, w: 22, h: 23, label: "JD Sports", type: "sports", floor: "L3" },
+  { id: "l3-7", x: 5, y: 59, w: 27, h: 21, label: "Gramedia", type: "lifestyle", floor: "L3" },
+  { id: "l3-8", x: 37, y: 59, w: 26, h: 21, label: "Food Area L3", type: "fnb", floor: "L3" },
+  { id: "l3-9", x: 68, y: 59, w: 27, h: 21, label: "XXI Cinema", type: "lifestyle", floor: "L3" },
+  { id: "l3-a", x: 5,  y: 83, w: 27, h: 13, label: "Restrooms", type: "amenity", floor: "L3" },
+  { id: "l3-b", x: 37, y: 83, w: 26, h: 13, label: "Prayer Room", type: "amenity", floor: "L3" },
+  { id: "l3-c", x: 68, y: 83, w: 27, h: 13, label: "Nursing Room", type: "amenity", floor: "L3" },
+
+  // Amenities — Ground Floor
+  { id: "gf-a", x: 5,  y: 87, w: 27, h: 10, label: "Restrooms", type: "amenity", floor: "GF" },
+  { id: "gf-b", x: 37, y: 87, w: 26, h: 10, label: "Prayer Room", type: "amenity", floor: "GF" },
+  { id: "gf-c", x: 68, y: 87, w: 27, h: 10, label: "Nursing Room", type: "amenity", floor: "GF" },
+
+  // Amenities — Floor 1
+  { id: "l1-a", x: 5,  y: 87, w: 27, h: 10, label: "Restrooms", type: "amenity", floor: "L1" },
+  { id: "l1-b", x: 37, y: 87, w: 26, h: 10, label: "Prayer Room", type: "amenity", floor: "L1" },
+  { id: "l1-c", x: 68, y: 87, w: 27, h: 10, label: "Nursing Room", type: "amenity", floor: "L1" },
+
+  // Amenities — Floor 2
+  { id: "l2-a", x: 5,  y: 87, w: 27, h: 10, label: "Restrooms", type: "amenity", floor: "L2" },
+  { id: "l2-b", x: 37, y: 87, w: 26, h: 10, label: "Prayer Room", type: "amenity", floor: "L2" },
+  { id: "l2-c", x: 68, y: 87, w: 27, h: 10, label: "Nursing Room", type: "amenity", floor: "L2" },
 ];
 
 const typeColors: Record<string, string> = {
@@ -69,6 +87,7 @@ const typeColors: Record<string, string> = {
   beauty: "#EC4899",
   lifestyle: "#8B5CF6",
   sports: "#059669",
+  amenity: "#14B8A6",
   common: "#E8ECF0",
 };
 
@@ -348,36 +367,54 @@ export default function MapNavigation() {
           </defs>
           <rect width="100" height="100" fill="url(#grid)" />
 
-          {mapRooms.filter((r) => r.floor === activeFloor).map((room) => (
-            <g
-              key={room.id}
-              onClick={() => handleRoomClick(room.label)}
-              style={{ cursor: room.type !== "common" ? "pointer" : "default" }}
-            >
-              <rect
-                x={room.x}
-                y={room.y}
-                width={room.w}
-                height={room.h}
-                rx="1.5"
-                fill={typeColors[room.type] || "#E8ECF0"}
-                stroke={selectedStore?.name === room.label || selectedStore?.name.startsWith(room.label) ? "#102035" : "white"}
-                strokeWidth={selectedStore?.name === room.label || selectedStore?.name.startsWith(room.label) ? "1" : "0.5"}
-                opacity={0.85}
-              />
-              <text
-                x={room.x + room.w / 2}
-                y={room.y + room.h / 2}
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fontSize="2.5"
-                fill={room.type === "common" ? "#6B7280" : "#102035"}
-                fontWeight="700"
+          {mapRooms.filter((r) => r.floor === activeFloor).map((room) => {
+            const isAmenity = room.type === "amenity";
+            const isCommon = room.type === "common";
+            const isClickable = !isCommon && !isAmenity;
+            return (
+              <g
+                key={room.id}
+                onClick={() => isClickable && handleRoomClick(room.label)}
+                style={{ cursor: isClickable ? "pointer" : "default" }}
               >
-                {room.label}
-              </text>
-            </g>
-          ))}
+                <rect
+                  x={room.x}
+                  y={room.y}
+                  width={room.w}
+                  height={room.h}
+                  rx="1.5"
+                  fill={typeColors[room.type] || "#E8ECF0"}
+                  stroke={selectedStore?.name === room.label ? "#102035" : "white"}
+                  strokeWidth={selectedStore?.name === room.label ? "1" : "0.5"}
+                  opacity={isAmenity ? 0.7 : 0.85}
+                />
+                {isAmenity && (
+                  <text
+                    x={room.x + room.w / 2}
+                    y={room.y + room.h / 2 - 2}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fontSize="2.8"
+                    fill="white"
+                    fontWeight="700"
+                  >
+                    {room.label === "Restrooms" ? "🚾" : room.label === "Prayer Room" ? "🕌" : "🤱"}
+                  </text>
+                )}
+                <text
+                  x={room.x + room.w / 2}
+                  y={isAmenity ? room.y + room.h / 2 + 2.5 : room.y + room.h / 2}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fontSize={isAmenity ? "2" : "2.5"}
+                  fill={isCommon ? "#6B7280" : isAmenity ? "white" : "#102035"}
+                  fontWeight="700"
+                >
+                  {room.label}
+                </text>
+              </g>
+            );
+          })}
 
           {/* Current position — orange dot */}
           <circle cx="50" cy="48" r="2.5" fill="#F9903D" stroke="white" strokeWidth="1" />
