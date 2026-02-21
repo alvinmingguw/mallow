@@ -52,7 +52,9 @@ export default function VoucherShop() {
     }, 1500);
   };
 
-  const activeVoucherCount = myVouchers.filter(v => !v.used).length;
+  const activeVouchers = myVouchers.filter(v => !v.used);
+  const activeVoucherCount = activeVouchers.length;
+  const totalBalance = activeVouchers.reduce((sum, v) => sum + v.value, 0);
 
   return (
     <div className="mobile-scroll overflow-y-auto h-full bg-background">
@@ -94,8 +96,25 @@ export default function VoucherShop() {
         </div>
       </div>
 
+      {/* Current Balance Card */}
+      <div className="mx-4 mt-4 bg-card rounded-[20px] shadow-sm border border-card-border p-4 flex items-center gap-4">
+        <div className="w-12 h-12 rounded-full bg-[#F9903D]/10 flex items-center justify-center flex-shrink-0">
+          <Wallet className="w-6 h-6 text-[#F9903D]" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-[12px] text-muted-foreground font-semibold">Your Voucher Balance</p>
+          <p className="text-[22px] font-extrabold text-foreground leading-tight">{formatRp(totalBalance)}</p>
+          <p className="text-[12px] text-muted-foreground mt-0.5">{activeVoucherCount} active voucher{activeVoucherCount !== 1 ? "s" : ""}</p>
+        </div>
+        <Link href="/vouchers/wallet">
+          <button data-testid="button-view-wallet-balance" className="flex-shrink-0 bg-[#F9903D]/10 text-[#F9903D] text-[12px] font-bold px-3.5 py-2 rounded-full border border-[#F9903D]/20">
+            View
+          </button>
+        </Link>
+      </div>
+
       {/* Trust badges */}
-      <div className="mx-4 mt-4 flex gap-3">
+      <div className="mx-4 mt-3 flex gap-3">
         <div className="flex-1 flex items-center gap-2 bg-card rounded-[14px] p-3 border border-card-border">
           <Shield className="w-4 h-4 text-[#388872] flex-shrink-0" />
           <span className="text-[12px] text-muted-foreground font-semibold">Secure Payment</span>
