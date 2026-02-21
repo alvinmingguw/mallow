@@ -24,7 +24,7 @@ const badgeColors: Record<string, string> = {
   exclusive: "bg-purple-500 text-white",
 };
 
-const categories = ["All", "Fashion", "F&B", "Electronics", "Lifestyle"];
+const categories = ["All", "Beauty", "Fashion", "F&B", "Lifestyle", "Electronics"];
 
 export default function Promotions() {
   const { toast } = useToast();

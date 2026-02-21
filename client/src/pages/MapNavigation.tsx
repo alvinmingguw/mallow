@@ -17,26 +17,75 @@ const mapFloors = [
 ];
 
 const mapRooms: { id: string; x: number; y: number; w: number; h: number; label: string; type: string; floor: string }[] = [
-  { id: "r1", x: 5, y: 5, w: 25, h: 20, label: "Starbucks", type: "fnb", floor: "GF" },
-  { id: "r2", x: 35, y: 5, w: 30, h: 20, label: "Atrium", type: "common", floor: "GF" },
-  { id: "r3", x: 70, y: 5, w: 25, h: 20, label: "Kopi Kenangan", type: "fnb", floor: "GF" },
-  { id: "r4", x: 5, y: 35, w: 20, h: 25, label: "H&M", type: "fashion", floor: "L2" },
-  { id: "r5", x: 30, y: 35, w: 40, h: 25, label: "Main Corridor", type: "common", floor: "GF" },
-  { id: "r6", x: 75, y: 35, w: 20, h: 25, label: "Zara", type: "fashion", floor: "L1" },
-  { id: "r7", x: 5, y: 65, w: 25, h: 20, label: "Apple Store", type: "tech", floor: "L3" },
-  { id: "r8", x: 35, y: 65, w: 30, h: 20, label: "Food Court", type: "fnb", floor: "GF" },
-  { id: "r9", x: 70, y: 65, w: 25, h: 20, label: "Samsung", type: "tech", floor: "L3" },
+  // Ground Floor
+  { id: "gf1", x: 5, y: 5, w: 27, h: 20, label: "Starbucks Reserve", type: "fnb", floor: "GF" },
+  { id: "gf2", x: 37, y: 5, w: 26, h: 20, label: "Atrium", type: "common", floor: "GF" },
+  { id: "gf3", x: 68, y: 5, w: 27, h: 20, label: "J.CO Donuts", type: "fnb", floor: "GF" },
+  { id: "gf4", x: 5, y: 33, w: 22, h: 24, label: "Fore Coffee", type: "fnb", floor: "GF" },
+  { id: "gf5", x: 32, y: 33, w: 36, h: 24, label: "Main Corridor", type: "common", floor: "GF" },
+  { id: "gf6", x: 73, y: 33, w: 22, h: 24, label: "Indomaret", type: "lifestyle", floor: "GF" },
+  { id: "gf7", x: 5, y: 63, w: 27, h: 22, label: "Food Court", type: "fnb", floor: "GF" },
+  { id: "gf8", x: 37, y: 63, w: 26, h: 22, label: "Information", type: "common", floor: "GF" },
+  { id: "gf9", x: 68, y: 63, w: 27, h: 22, label: "Kopi Kenangan", type: "fnb", floor: "GF" },
+
+  // Floor 1
+  { id: "l1-1", x: 5, y: 5, w: 27, h: 22, label: "Sephora", type: "beauty", floor: "L1" },
+  { id: "l1-2", x: 37, y: 5, w: 26, h: 22, label: "Lobby L1", type: "common", floor: "L1" },
+  { id: "l1-3", x: 68, y: 5, w: 27, h: 22, label: "Charles & Keith", type: "fashion", floor: "L1" },
+  { id: "l1-4", x: 5, y: 33, w: 22, h: 24, label: "Wardah Beauty", type: "beauty", floor: "L1" },
+  { id: "l1-5", x: 32, y: 33, w: 36, h: 24, label: "L1 Corridor", type: "common", floor: "L1" },
+  { id: "l1-6", x: 73, y: 33, w: 22, h: 24, label: "Zara", type: "fashion", floor: "L1" },
+  { id: "l1-7", x: 5, y: 63, w: 27, h: 22, label: "Erigo", type: "fashion", floor: "L1" },
+  { id: "l1-8", x: 37, y: 63, w: 26, h: 22, label: "Café Area", type: "fnb", floor: "L1" },
+  { id: "l1-9", x: 68, y: 63, w: 27, h: 22, label: "Cotton On", type: "fashion", floor: "L1" },
+
+  // Floor 2
+  { id: "l2-1", x: 5, y: 5, w: 27, h: 22, label: "H&M", type: "fashion", floor: "L2" },
+  { id: "l2-2", x: 37, y: 5, w: 26, h: 22, label: "L2 Atrium", type: "common", floor: "L2" },
+  { id: "l2-3", x: 68, y: 5, w: 27, h: 22, label: "Pull & Bear", type: "fashion", floor: "L2" },
+  { id: "l2-4", x: 5, y: 33, w: 22, h: 24, label: "Sociolla", type: "beauty", floor: "L2" },
+  { id: "l2-5", x: 32, y: 33, w: 36, h: 24, label: "L2 Corridor", type: "common", floor: "L2" },
+  { id: "l2-6", x: 73, y: 33, w: 22, h: 24, label: "Kiehl's", type: "beauty", floor: "L2" },
+  { id: "l2-7", x: 5, y: 63, w: 27, h: 22, label: "The Body Shop", type: "beauty", floor: "L2" },
+  { id: "l2-8", x: 37, y: 63, w: 26, h: 22, label: "Uniqlo", type: "fashion", floor: "L2" },
+  { id: "l2-9", x: 68, y: 63, w: 27, h: 22, label: "Starbucks L2", type: "fnb", floor: "L2" },
+
+  // Floor 3
+  { id: "l3-1", x: 5, y: 5, w: 27, h: 22, label: "Apple Store", type: "tech", floor: "L3" },
+  { id: "l3-2", x: 37, y: 5, w: 26, h: 22, label: "L3 Atrium", type: "common", floor: "L3" },
+  { id: "l3-3", x: 68, y: 5, w: 27, h: 22, label: "Miniso", type: "lifestyle", floor: "L3" },
+  { id: "l3-4", x: 5, y: 33, w: 22, h: 24, label: "Samsung", type: "tech", floor: "L3" },
+  { id: "l3-5", x: 32, y: 33, w: 36, h: 24, label: "L3 Corridor", type: "common", floor: "L3" },
+  { id: "l3-6", x: 73, y: 33, w: 22, h: 24, label: "JD Sports", type: "sports", floor: "L3" },
+  { id: "l3-7", x: 5, y: 63, w: 27, h: 22, label: "Gramedia", type: "lifestyle", floor: "L3" },
+  { id: "l3-8", x: 37, y: 63, w: 26, h: 22, label: "Food Area L3", type: "fnb", floor: "L3" },
+  { id: "l3-9", x: 68, y: 63, w: 27, h: 22, label: "XXI Cinema", type: "lifestyle", floor: "L3" },
 ];
 
 const typeColors: Record<string, string> = {
   fnb: "#FFC533",
   fashion: "#3483E9",
   tech: "#9B59B6",
+  beauty: "#EC4899",
+  lifestyle: "#8B5CF6",
+  sports: "#059669",
   common: "#E8ECF0",
 };
 
 const mockMenus: Record<string, { name: string; price: string; emoji: string }[]> = {
+  "Starbucks Reserve": [
+    { name: "Caramel Macchiato", price: "Rp 68.000", emoji: "☕" },
+    { name: "Matcha Latte", price: "Rp 62.000", emoji: "🍵" },
+    { name: "Cold Brew", price: "Rp 72.000", emoji: "🧊" },
+    { name: "Butter Croissant", price: "Rp 38.000", emoji: "🥐" },
+  ],
   "Starbucks": [
+    { name: "Caramel Macchiato", price: "Rp 68.000", emoji: "☕" },
+    { name: "Matcha Latte", price: "Rp 62.000", emoji: "🍵" },
+    { name: "Cold Brew", price: "Rp 72.000", emoji: "🧊" },
+    { name: "Croissant", price: "Rp 38.000", emoji: "🥐" },
+  ],
+  "Starbucks L2": [
     { name: "Caramel Macchiato", price: "Rp 68.000", emoji: "☕" },
     { name: "Matcha Latte", price: "Rp 62.000", emoji: "🍵" },
     { name: "Cold Brew", price: "Rp 72.000", emoji: "🧊" },
@@ -48,11 +97,95 @@ const mockMenus: Record<string, { name: string; price: string; emoji: string }[]
     { name: "Kopi Susu", price: "Rp 28.000", emoji: "🥛" },
     { name: "Sandwich", price: "Rp 25.000", emoji: "🥪" },
   ],
+  "J.CO Donuts": [
+    { name: "Glazed Donut", price: "Rp 18.000", emoji: "🍩" },
+    { name: "Alcapone", price: "Rp 22.000", emoji: "🍩" },
+    { name: "J.Cool Yoghurt", price: "Rp 35.000", emoji: "🍦" },
+    { name: "O'Mato Coffee", price: "Rp 45.000", emoji: "☕" },
+  ],
+  "Fore Coffee": [
+    { name: "Fore Latte", price: "Rp 38.000", emoji: "☕" },
+    { name: "Matcha Latte", price: "Rp 40.000", emoji: "🍵" },
+    { name: "Sparkling Americano", price: "Rp 42.000", emoji: "🧊" },
+    { name: "Croissant", price: "Rp 32.000", emoji: "🥐" },
+  ],
+  "Food Court": [
+    { name: "Nasi Goreng", price: "Rp 35.000", emoji: "🍛" },
+    { name: "Mie Ayam", price: "Rp 28.000", emoji: "🍜" },
+    { name: "Gado-gado", price: "Rp 25.000", emoji: "🥗" },
+    { name: "Es Teh Manis", price: "Rp 10.000", emoji: "🧃" },
+  ],
   "H&M": [
     { name: "Basic T-Shirt", price: "Rp 149.000", emoji: "👕" },
     { name: "Slim Jeans", price: "Rp 399.000", emoji: "👖" },
     { name: "Hoodie", price: "Rp 299.000", emoji: "🧥" },
     { name: "Sneakers", price: "Rp 449.000", emoji: "👟" },
+  ],
+  "Zara": [
+    { name: "Floral Dress", price: "Rp 599.000", emoji: "👗" },
+    { name: "Blazer", price: "Rp 799.000", emoji: "🧥" },
+    { name: "Ankle Boots", price: "Rp 899.000", emoji: "👢" },
+    { name: "Leather Bag", price: "Rp 1.299.000", emoji: "👜" },
+  ],
+  "Pull & Bear": [
+    { name: "Cargo Pants", price: "Rp 499.000", emoji: "👖" },
+    { name: "Oversized Tee", price: "Rp 199.000", emoji: "👕" },
+    { name: "Bucket Hat", price: "Rp 149.000", emoji: "🧢" },
+    { name: "Canvas Sneakers", price: "Rp 399.000", emoji: "👟" },
+  ],
+  "Erigo": [
+    { name: "Batik Modern Shirt", price: "Rp 279.000", emoji: "👘" },
+    { name: "Graphic Tee", price: "Rp 199.000", emoji: "👕" },
+    { name: "Cargo Shorts", price: "Rp 249.000", emoji: "🩳" },
+    { name: "Cap", price: "Rp 129.000", emoji: "🧢" },
+  ],
+  "Cotton On": [
+    { name: "Body Tee", price: "Rp 179.000", emoji: "👕" },
+    { name: "Midi Skirt", price: "Rp 329.000", emoji: "👗" },
+    { name: "Zip Hoodie", price: "Rp 359.000", emoji: "🧥" },
+    { name: "Tote Bag", price: "Rp 149.000", emoji: "👜" },
+  ],
+  "Uniqlo": [
+    { name: "HEATTECH Inner", price: "Rp 199.000", emoji: "🧥" },
+    { name: "AIRism T-Shirt", price: "Rp 149.000", emoji: "👕" },
+    { name: "Wide Pants", price: "Rp 399.000", emoji: "👖" },
+    { name: "UV Protection Parka", price: "Rp 499.000", emoji: "🧥" },
+  ],
+  "Sephora": [
+    { name: "Charlotte Tilbury Blush", price: "Rp 520.000", emoji: "💄" },
+    { name: "Rare Beauty Tint", price: "Rp 410.000", emoji: "💋" },
+    { name: "Laneige Lip Mask", price: "Rp 230.000", emoji: "💆" },
+    { name: "Fenty Beauty Foundation", price: "Rp 650.000", emoji: "✨" },
+  ],
+  "Wardah Beauty": [
+    { name: "Exclusive Matte Lip", price: "Rp 65.000", emoji: "💄" },
+    { name: "White Secret Serum", price: "Rp 89.000", emoji: "💧" },
+    { name: "UV Shield SPF50", price: "Rp 75.000", emoji: "🌞" },
+    { name: "Hydrating Toner", price: "Rp 55.000", emoji: "✨" },
+  ],
+  "Sociolla": [
+    { name: "Somethinc Niacinamide", price: "Rp 99.000", emoji: "💧" },
+    { name: "Dear Me Lip Butter", price: "Rp 85.000", emoji: "💄" },
+    { name: "Skintific Barrier Cream", price: "Rp 129.000", emoji: "🌿" },
+    { name: "Rollover Reaction Blush", price: "Rp 145.000", emoji: "✨" },
+  ],
+  "The Body Shop": [
+    { name: "Shea Body Butter", price: "Rp 289.000", emoji: "🌿" },
+    { name: "Vitamin C Serum", price: "Rp 379.000", emoji: "🍋" },
+    { name: "Mango Body Scrub", price: "Rp 219.000", emoji: "🥭" },
+    { name: "Tea Tree Cleanser", price: "Rp 199.000", emoji: "💧" },
+  ],
+  "Kiehl's": [
+    { name: "Ultra Facial Cream", price: "Rp 650.000", emoji: "🌸" },
+    { name: "Midnight Recovery Oil", price: "Rp 890.000", emoji: "🌙" },
+    { name: "Rare Earth Mask", price: "Rp 490.000", emoji: "🌿" },
+    { name: "Calendula Toner", price: "Rp 520.000", emoji: "💧" },
+  ],
+  "Charles & Keith": [
+    { name: "Structured Tote", price: "Rp 899.000", emoji: "👜" },
+    { name: "Heeled Mules", price: "Rp 699.000", emoji: "👠" },
+    { name: "Mini Crossbody", price: "Rp 599.000", emoji: "👛" },
+    { name: "Pointed Flats", price: "Rp 549.000", emoji: "👟" },
   ],
   "Apple Store": [
     { name: "iPhone 16 Pro", price: "Rp 21.999.000", emoji: "📱" },
@@ -66,17 +199,23 @@ const mockMenus: Record<string, { name: string; price: string; emoji: string }[]
     { name: "Galaxy Buds3", price: "Rp 2.499.000", emoji: "🎧" },
     { name: "Galaxy Watch 7", price: "Rp 4.499.000", emoji: "⌚" },
   ],
-  "Food Court": [
-    { name: "Nasi Goreng", price: "Rp 35.000", emoji: "🍛" },
-    { name: "Mie Ayam", price: "Rp 28.000", emoji: "🍜" },
-    { name: "Gado-gado", price: "Rp 25.000", emoji: "🥗" },
-    { name: "Es Teh Manis", price: "Rp 10.000", emoji: "🧃" },
+  "Gramedia": [
+    { name: "Best Seller Novel", price: "Rp 89.000", emoji: "📚" },
+    { name: "Leuchtturm Notebook", price: "Rp 249.000", emoji: "📓" },
+    { name: "Watercolour Set", price: "Rp 185.000", emoji: "🎨" },
+    { name: "Puzzle 1000pc", price: "Rp 145.000", emoji: "🧩" },
   ],
-  "Zara": [
-    { name: "Floral Dress", price: "Rp 599.000", emoji: "👗" },
-    { name: "Blazer", price: "Rp 799.000", emoji: "🧥" },
-    { name: "Ankle Boots", price: "Rp 899.000", emoji: "👢" },
-    { name: "Leather Bag", price: "Rp 1.299.000", emoji: "👜" },
+  "JD Sports": [
+    { name: "Nike Air Max 97", price: "Rp 2.199.000", emoji: "👟" },
+    { name: "Adidas Samba OG", price: "Rp 1.899.000", emoji: "👟" },
+    { name: "New Balance 550", price: "Rp 1.799.000", emoji: "👟" },
+    { name: "Nike Tech Fleece", price: "Rp 1.299.000", emoji: "🧥" },
+  ],
+  "Miniso": [
+    { name: "Sanrio Blind Box", price: "Rp 89.000", emoji: "🎁" },
+    { name: "Plushie Keychain", price: "Rp 49.000", emoji: "🧸" },
+    { name: "Skincare Tool Set", price: "Rp 125.000", emoji: "✨" },
+    { name: "Aesthetic Stationery", price: "Rp 35.000", emoji: "📝" },
   ],
 };
 
@@ -189,11 +328,11 @@ export default function MapNavigation() {
             {floor.label}
           </button>
         ))}
-        <div className="ml-auto flex items-center gap-3">
-          {Object.entries(typeColors).filter(([k]) => k !== "common").map(([type, color]) => (
+        <div className="ml-auto flex items-center gap-2 flex-wrap justify-end">
+          {[...new Set(mapRooms.filter(r => r.floor === activeFloor && r.type !== "common").map(r => r.type))].map((type) => (
             <div key={type} className="flex items-center gap-1">
-              <div className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: color }} />
-              <span className="text-[10px] text-muted-foreground capitalize font-semibold">{type}</span>
+              <div className="w-2 h-2 rounded-sm flex-shrink-0" style={{ backgroundColor: typeColors[type] }} />
+              <span className="text-[9px] text-muted-foreground capitalize font-semibold">{type === "fnb" ? "F&B" : type}</span>
             </div>
           ))}
         </div>
@@ -209,7 +348,7 @@ export default function MapNavigation() {
           </defs>
           <rect width="100" height="100" fill="url(#grid)" />
 
-          {mapRooms.map((room) => (
+          {mapRooms.filter((r) => r.floor === activeFloor).map((room) => (
             <g
               key={room.id}
               onClick={() => handleRoomClick(room.label)}
