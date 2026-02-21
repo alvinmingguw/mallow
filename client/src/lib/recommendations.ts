@@ -7,10 +7,12 @@ export type UserPreferences = {
   recentMalls: string[];
 };
 
+// Persona: 28-year-old upper-middle-class Indonesian woman
+// Interests: beauty, skincare, fashion, specialty coffee, lifestyle
 export const defaultPreferences: UserPreferences = {
-  categories: ["Fashion", "F&B"],
-  favoriteStores: ["s1", "s2"],
-  recentMalls: ["m1", "m3"],
+  categories: ["Beauty", "Fashion", "F&B", "Lifestyle"],
+  favoriteStores: ["s9", "s10", "s4", "s12", "s2"],
+  recentMalls: ["m1", "m2"],
 };
 
 export function getRecommendedPromotions(
@@ -19,11 +21,14 @@ export function getRecommendedPromotions(
 ): Promotion[] {
   const scored = promotions.map((promo) => {
     let score = 0;
-    if (userPreferences.categories.includes(promo.category)) score += 3;
+    if (userPreferences.categories.includes(promo.category)) score += 4;
     if (userPreferences.recentMalls.includes(promo.mallId)) score += 2;
     if (promo.badge === "hot") score += 2;
-    if (promo.badge === "exclusive") score += 1;
+    if (promo.badge === "exclusive") score += 2;
     if (promo.badge === "limited") score += 1;
+    if (promo.badge === "new") score += 1;
+    // Boost beauty category for this persona
+    if (promo.category === "Beauty") score += 3;
     return { promo, score };
   });
 
