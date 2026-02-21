@@ -1,0 +1,57 @@
+Here's a complete summary of the Malligence UI design system you can share or port into another project:
+
+Malligence — UI Design Summary
+Brand Colors
+Name	Hex	Used For
+Blue	#3483E9	Primary actions, tab active state, links
+Orange	#F9903D	Navigate button, voucher banner, urgent CTAs
+Yellow	#FFC533	Parking/map accents, warnings
+Navy	#102035	Header gradient base, dark text
+Green	#388872	Parking "good" status, success states
+Danger	#E84040	Full parking, error states
+Background	#F5F6FA	Screen background (very light gray)
+White	#FFFFFF	Cards, tab bar
+Typography
+System font (no custom typeface loaded yet). Scale:
+
+Screen titles: 22px bold (header name), 18px bold (section titles)
+Body: 15–16px, weights 400/500/600
+Captions / labels: 12–13px semibold
+Voucher balance: 20px, weight 800
+Spacing Scale
+xs=4, sm=8, md=12, lg=16, xl=20, xxl=24, xxxl=32
+
+Border Radius Scale
+sm=8, md=12, lg=16, xl=20, full=999 (pill shapes)
+
+Shadows
+Three levels — sm, md, lg — all using navy (#102035) as the shadow color with low opacity (6–12%).
+
+Screen Structure
+5-tab bottom navigation (absolute positioned, blurred on iOS, white on Android/web, height 80px native / 84px web):
+
+Home · Navigate · Parking · Voucher · Account
+Home Screen layout (top to bottom):
+
+Gradient header — navy→blue diagonal, with logo (72×72 circular), username greeting, notification bell with orange dot, pill-shaped location selector
+4 Quick Action buttons — 56×56 rounded squares in a row: Navigate (orange), Parking (blue), Vouchers (yellow), Stores (green)
+E-Voucher balance card — orange gradient (#E8620A → #F9903D), horizontal layout, shows Rp balance with "Top Up" CTA
+Active Parking banner (conditional) — navy gradient, shows slot number + green "Active" pill badge
+Promotions horizontal scroll — 180×200 photo cards with gradient overlay showing discount badge + store name
+Malls vertical list — white cards with 5px colored left accent, parking status badge, distance chip
+Card Patterns
+Photo card (promotions): Full-bleed Unsplash image, bottom gradient overlay → white badge + colored text
+List card (malls): White bg, colored left-border accent, two-row layout, pill badges for status
+Banner card (voucher/parking): Full-width gradient, horizontal flex with icon circle on left, chevron on right
+Icon Library
+@expo/vector-icons — specifically Ionicons and MaterialCommunityIcons
+
+Key Icons Used
+Home: Ionicons/home
+Navigate: MaterialCommunityIcons/compass-outline
+Parking: MaterialCommunityIcons/car-outline
+Voucher: MaterialCommunityIcons/ticket-percent-outline
+Account: Ionicons/person
+Notification: Ionicons/notifications-outline
+Location pin: Ionicons/location
+This should be everything you need to match the look and feel in another Replit project. If you want, I can export the constants/colors.ts and constants/theme.ts files as a starter kit, or help you with the merge directly.
