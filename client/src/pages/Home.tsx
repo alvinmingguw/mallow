@@ -46,7 +46,7 @@ export default function Home() {
             </div>
             <div>
               <p className="text-white/70 text-xs font-medium">Good morning,</p>
-              <p className="text-white text-[18px] font-bold leading-tight">Alex Rasyid</p>
+              <p className="text-white text-[18px] font-bold leading-tight">Sarah Adillah</p>
             </div>
           </div>
           <button
