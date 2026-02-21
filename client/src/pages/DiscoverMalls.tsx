@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Search, MapPin, Star, Clock, Car, Tag, Filter, ChevronRight, SlidersHorizontal, Store } from "lucide-react";
+import { Search, MapPin, Star, Clock, Car, Tag, ChevronRight, SlidersHorizontal, Store } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { malls } from "@/data/malls";
 
@@ -13,6 +11,8 @@ const filterOptions = [
   { id: "parking", label: "Has Parking" },
   { id: "promotions", label: "Promotions" },
 ];
+
+const mallAccentColors = ["#3483E9", "#F9903D", "#388872", "#FFC533"];
 
 export default function DiscoverMalls() {
   const [search, setSearch] = useState("");
@@ -30,13 +30,13 @@ export default function DiscoverMalls() {
   });
 
   return (
-    <div className="pb-20 mobile-scroll overflow-y-auto h-full">
+    <div className="mobile-scroll overflow-y-auto h-full bg-background">
       {/* Header */}
       <div className="bg-card border-b border-card-border px-4 pt-10 pb-4 sticky top-0 z-40">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-xl font-bold text-foreground">Discover Malls</h1>
-            <p className="text-muted-foreground text-sm">{malls.length} partner malls near you</p>
+            <h1 className="text-[18px] font-bold text-foreground">Discover Malls</h1>
+            <p className="text-muted-foreground text-[13px]">{malls.length} partner malls near you</p>
           </div>
           <Button size="icon" variant="outline" data-testid="button-filter-advanced">
             <SlidersHorizontal className="w-4 h-4" />
@@ -51,18 +51,18 @@ export default function DiscoverMalls() {
             placeholder="Search malls, locations..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
+            className="pl-9 rounded-full bg-muted border-0"
           />
         </div>
 
-        {/* Filters */}
+        {/* Filter chips */}
         <div className="flex gap-2 mt-3 overflow-x-auto mobile-scroll pb-1">
           {filterOptions.map((filter) => (
             <button
               key={filter.id}
               data-testid={`filter-${filter.id}`}
               onClick={() => setActiveFilter(filter.id)}
-              className={`flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+              className={`flex-shrink-0 px-4 py-1.5 rounded-full text-[13px] font-semibold transition-all ${
                 activeFilter === filter.id
                   ? "bg-primary text-white shadow-sm"
                   : "bg-muted text-muted-foreground"
@@ -75,102 +75,95 @@ export default function DiscoverMalls() {
       </div>
 
       {/* Map Preview Banner */}
-      <div className="mx-4 mt-4 relative h-36 bg-gradient-to-br from-secondary/20 to-primary/10 rounded-2xl overflow-hidden border border-card-border">
-        <div className="absolute inset-0 flex items-center justify-center flex-col gap-2">
-          <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-            <MapPin className="w-6 h-6 text-primary" />
+      <div className="mx-4 mt-4 relative h-32 bg-gradient-to-br from-primary/15 to-primary/5 rounded-[16px] overflow-hidden border border-primary/20">
+        <div className="absolute inset-0 flex items-center justify-center flex-col gap-1.5">
+          <div className="w-10 h-10 bg-primary/15 rounded-full flex items-center justify-center">
+            <MapPin className="w-5 h-5 text-primary" />
           </div>
-          <p className="text-sm font-medium text-foreground">View on Map</p>
-          <p className="text-xs text-muted-foreground">See all {malls.length} malls nearby</p>
+          <p className="text-sm font-bold text-foreground">View Map</p>
+          <p className="text-xs text-muted-foreground">See all {malls.length} malls on map</p>
         </div>
-        <div className="absolute top-4 left-4 w-3 h-3 bg-primary rounded-full animate-pulse" />
-        <div className="absolute top-8 right-10 w-2 h-2 bg-secondary rounded-full animate-pulse" style={{ animationDelay: "0.5s" }} />
-        <div className="absolute bottom-6 left-16 w-2 h-2 bg-amber-500 rounded-full animate-pulse" style={{ animationDelay: "1s" }} />
+        {[
+          { top: "20%", left: "15%", color: "#3483E9", delay: "0s" },
+          { top: "35%", right: "20%", color: "#F9903D", delay: "0.5s" },
+          { bottom: "25%", left: "40%", color: "#388872", delay: "1s" },
+        ].map((dot, i) => (
+          <div
+            key={i}
+            className="absolute w-2.5 h-2.5 rounded-full animate-pulse"
+            style={{ ...dot, backgroundColor: dot.color, animationDelay: dot.delay } as React.CSSProperties}
+          />
+        ))}
         <Link href="/map">
           <div className="absolute inset-0 cursor-pointer" data-testid="button-view-map" />
         </Link>
       </div>
 
       {/* Mall List */}
-      <div className="px-4 mt-4 flex flex-col gap-4">
+      <div className="px-4 mt-4 flex flex-col gap-3 pb-4">
         {filtered.length === 0 ? (
           <div className="text-center py-12">
             <Search className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
-            <p className="text-foreground font-semibold">No malls found</p>
+            <p className="text-foreground font-bold">No malls found</p>
             <p className="text-muted-foreground text-sm mt-1">Try adjusting your search or filters</p>
           </div>
         ) : (
-          filtered.map((mall) => (
+          filtered.map((mall, idx) => (
             <Link key={mall.id} href={`/mall/${mall.id}`}>
-              <Card data-testid={`card-mall-${mall.id}`} className="cursor-pointer hover-elevate">
-                <CardContent className="p-0">
-                  <div className="relative h-44">
-                    <img
-                      src={mall.image}
-                      alt={mall.name}
-                      className="w-full h-full object-cover rounded-t-xl"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-t-xl" />
-                    <div className="absolute top-3 right-3">
-                      <Badge className={`text-xs ${mall.parkingAvailable ? "bg-emerald-500 text-white border-0" : "bg-red-500 text-white border-0"}`}>
-                        {mall.parkingAvailable ? `${mall.parkingSlots} parking` : "Parking full"}
-                      </Badge>
-                    </div>
-                    <div className="absolute bottom-3 left-3 right-3">
-                      <h3 className="text-white font-bold text-lg leading-tight">{mall.name}</h3>
-                      <div className="flex items-center gap-1 mt-0.5">
-                        <MapPin className="w-3 h-3 text-white/80" />
-                        <span className="text-white/80 text-xs">{mall.location} · {mall.distance}</span>
-                      </div>
+              <div
+                data-testid={`card-mall-${mall.id}`}
+                className="bg-card rounded-[16px] shadow-sm cursor-pointer hover-elevate overflow-hidden"
+              >
+                <div className="relative h-44">
+                  <img src={mall.image} alt={mall.name} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="absolute top-3 right-3">
+                    <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${mall.parkingAvailable ? "bg-[#388872] text-white" : "bg-[#E84040] text-white"}`}>
+                      {mall.parkingAvailable ? `${mall.parkingSlots} parking` : "Full"}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <h3 className="text-white font-bold text-[17px] leading-tight">{mall.name}</h3>
+                    <div className="flex items-center gap-1 mt-0.5">
+                      <MapPin className="w-3 h-3 text-white/80" />
+                      <span className="text-white/80 text-[12px]">{mall.location} · {mall.distance}</span>
                     </div>
                   </div>
+                </div>
 
-                  <div className="p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-1">
-                          <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                          <span className="text-sm font-semibold">{mall.rating}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-4 h-4 text-muted-foreground" />
-                          <span className="text-sm text-muted-foreground">{mall.openingHours}</span>
-                        </div>
+                <div
+                  className="p-4"
+                  style={{ borderLeft: `4px solid ${mallAccentColors[idx % mallAccentColors.length]}` }}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-1">
+                        <Star className="w-4 h-4 text-[#FFC533] fill-[#FFC533]" />
+                        <span className="text-[13px] font-bold">{mall.rating}</span>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                      <div className="flex items-center gap-1">
+                        <Clock className="w-4 h-4 text-muted-foreground" />
+                        <span className="text-[13px] text-muted-foreground">{mall.openingHours}</span>
+                      </div>
                     </div>
-
-                    <div className="flex gap-2 mt-3 flex-wrap">
-                      {mall.tags.map((tag) => (
-                        <Badge key={tag} className="text-xs bg-muted text-muted-foreground border-0 font-normal">
-                          {tag}
-                        </Badge>
-                      ))}
+                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-1.5">
+                      <Store className="w-3.5 h-3.5 text-primary" />
+                      <span className="text-[12px] text-muted-foreground">{mall.totalStores} stores</span>
                     </div>
-
-                    <div className="flex items-center gap-4 mt-3 pt-3 border-t border-card-border">
-                      <div className="flex items-center gap-1.5">
-                        <Store className="w-3.5 h-3.5 text-secondary" />
-                        <span className="text-xs text-muted-foreground">{mall.totalStores} stores</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Tag className="w-3.5 h-3.5 text-primary" />
-                        <span className="text-xs text-muted-foreground">{mall.promotionsCount} promotions</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Car className="w-3.5 h-3.5 text-muted-foreground" />
-                        <span className="text-xs text-muted-foreground">{mall.floors} floors</span>
-                      </div>
+                    <div className="flex items-center gap-1.5">
+                      <Tag className="w-3.5 h-3.5 text-primary" />
+                      <span className="text-[12px] text-muted-foreground">{mall.promotionsCount} promos</span>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </Link>
           ))
         )}
       </div>
-
-      <div className="h-4" />
     </div>
   );
 }

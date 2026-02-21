@@ -13,24 +13,48 @@ Malligence is a next-generation O2O (Online-to-Offline) retail ecosystem prototy
 - **Styling**: TailwindCSS + shadcn/ui
 - **Routing**: Wouter
 - **State**: React useState (local state, no backend needed for prototype)
-- **Fonts**: Poppins
+- **Font**: System font stack (`-apple-system, BlinkMacSystemFont, "Segoe UI"`)
 
-## Color Scheme (from logo)
-- Primary/Orange: `hsl(18 90% 55%)` — #F4622A style
-- Secondary/Blue: `hsl(199 70% 52%)` — #29ABE2 style
-- Accent/Yellow: `hsl(43 90% 57%)` — #F7B731 style
+## Design System (v2)
+### Colors
+- **Primary / Blue**: `#3483E9` → HSL `216 79% 55%`
+- **Secondary / Orange**: `#F9903D` → HSL `25 94% 61%` (CTAs, Navigate)
+- **Accent / Yellow**: `#FFC533` → HSL `42 100% 60%`
+- **Navy**: `#102035` → HSL `210 57% 14%` (headers, gradients)
+- **Mall Green**: `#388872` → HSL `160 43% 38%` (parking available, positive states)
+- **Danger**: `#E84040` → HSL `0 77% 57%` (parking full, errors)
+- **Background**: `#F5F6FA` → HSL `220 25% 97%`
+- **Card**: `#FFFFFF` (white)
+
+### Border Radius
+- sm: 8px (`--radius: 0.5rem`)
+- md: 12px
+- lg: 16px
+- xl: 20px
+
+### Gradient Classes (defined in index.css)
+- `.header-gradient` — navy→blue diagonal (`#102035` → `#3483E9`)
+- `.voucher-gradient` — orange gradient (`#E8620A` → `#F9903D`)
+- `.parking-gradient` — navy gradient (`#102035` → `#1e3d5c`)
 
 ## Pages
-- `/` — Home (personalized dashboard)
-- `/discover` — Discover Malls (list & filter)
-- `/mall/:id` — Mall Detail
-- `/map` — Smart Indoor Map Navigation
-- `/store/:id` — Store Detail
-- `/parking` — Cross-Mall Parking Booking (multi-step)
-- `/vouchers` — Voucher Shop
-- `/vouchers/wallet` — My Voucher Wallet
-- `/promotions` — AI-powered Promotions
-- `/profile` — User Profile
+- `/` — Home (personalized dashboard with gradient header, quick actions, voucher card, promotions, malls)
+- `/discover` — Discover Malls (list & filter with left accent borders)
+- `/mall/:id` — Mall Detail (hero, parking status, promotions, stores)
+- `/map` — Smart Indoor Map Navigation (floor selector, AR mode, orange current position dot)
+- `/store/:id` — Store Detail (hero, navigate CTA, promotions)
+- `/parking` — Cross-Mall Parking Booking (4-step: mall → date/time → slot → confirm)
+- `/vouchers` — Voucher Shop (orange gradient voucher cards)
+- `/vouchers/wallet` — My Voucher Wallet (QR code redemption)
+- `/promotions` — AI-powered Promotions (tabs: For You / Trending / All)
+- `/profile` — User Profile (navy→blue gradient header, expandable sections)
+
+## Bottom Navigation (5 tabs)
+- Home `/` — Home icon
+- Navigate `/map` — Compass icon
+- Parking `/parking` — Car icon
+- Voucher `/vouchers` — Ticket icon
+- Account `/profile` — User icon
 
 ## Data Files (Mock Data)
 - `client/src/data/malls.ts` — 4 partner malls
@@ -42,12 +66,10 @@ Malligence is a next-generation O2O (Online-to-Offline) retail ecosystem prototy
 ## AI Logic
 - `client/src/lib/recommendations.ts` — Recommendation engine based on user preferences
 
-## Navigation
-- Bottom navigation bar: Home, Discover, Map, Parking, Profile
-- All pages interconnected with wouter routing
-
 ## Images
 All images stored in `client/public/images/`:
 - `mall-grand.png`, `mall-plaza.png`, `mall-central.png`, `mall-pondok.png`
 - `store-hm.png`, `store-coffee.png`, `store-tech.png`
 - `parking-bg.png`, `logo.png`
+
+Logo asset also available at `attached_assets/Malligence_1771683250023.png`
