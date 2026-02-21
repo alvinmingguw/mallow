@@ -57,45 +57,40 @@ export default function VoucherShop() {
   return (
     <div className="mobile-scroll overflow-y-auto h-full bg-background">
 
-      {/* Hero Header — photo + gradient */}
-      <div className="relative h-52 overflow-hidden">
-        <img
-          src="/images/mall-grand.png"
-          alt="Voucher Shop"
-          className="w-full h-full object-cover scale-110"
-        />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(16,32,53,0.85) 0%, rgba(232,98,10,0.70) 100%)" }} />
-        <div className="absolute inset-0 flex flex-col justify-end px-5 pb-5">
-          <div className="flex items-end justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <Sparkles className="w-4 h-4 text-[#FFC533]" />
-                <span className="text-[#FFC533] text-[12px] font-bold uppercase tracking-widest">E-Vouchers</span>
-              </div>
-              <h1 className="text-white font-extrabold text-[26px] leading-tight">Voucher Shop</h1>
-              <p className="text-white/75 text-[13px] mt-0.5">Save more every visit</p>
+      {/* Header — matches other pages style */}
+      <div className="voucher-gradient px-4 pt-12 pb-6 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-2 right-6 w-28 h-28 rounded-full bg-white blur-2xl" />
+        </div>
+        <div className="relative flex items-center justify-between mb-4">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <Sparkles className="w-3.5 h-3.5 text-white/70" />
+              <span className="text-white/70 text-[11px] font-bold uppercase tracking-widest">E-Vouchers</span>
             </div>
-            <Link href="/vouchers/wallet">
-              <button data-testid="link-my-wallet" className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3.5 py-2.5 rounded-[14px] border border-white/30">
-                <Wallet className="w-4 h-4 text-white" />
-                <span className="text-white text-[13px] font-bold">{activeVoucherCount} in wallet</span>
-              </button>
-            </Link>
+            <h1 className="text-white font-bold text-[22px]">Voucher Shop</h1>
+            <p className="text-white/80 text-[13px] mt-0.5">Save more every visit</p>
           </div>
+          <Link href="/vouchers/wallet">
+            <button data-testid="link-my-wallet" className="flex items-center gap-2 bg-white/20 px-3 py-2 rounded-full border border-white/30">
+              <Wallet className="w-4 h-4 text-white" />
+              <span className="text-white text-[13px] font-bold">{activeVoucherCount}</span>
+            </button>
+          </Link>
+        </div>
 
-          {/* Stats row */}
-          <div className="flex gap-2 mt-4">
-            {[
-              { label: "Options", value: `${vouchers.length}` },
-              { label: "Max Saving", value: "10%" },
-              { label: "Partner Malls", value: "4" },
-            ].map(({ label, value }) => (
-              <div key={label} className="flex-1 bg-white/15 backdrop-blur-sm rounded-[12px] py-2 text-center border border-white/20">
-                <p className="text-white font-extrabold text-[15px]">{value}</p>
-                <p className="text-white/65 text-[10px] font-semibold">{label}</p>
-              </div>
-            ))}
-          </div>
+        {/* Stats row */}
+        <div className="relative flex gap-3">
+          {[
+            { label: "Options", value: `${vouchers.length}` },
+            { label: "Max Saving", value: "10%" },
+            { label: "Partner Malls", value: "4" },
+          ].map(({ label, value }) => (
+            <div key={label} className="flex-1 bg-white/15 rounded-[14px] p-3 text-center border border-white/20">
+              <p className="text-white font-extrabold text-[16px]">{value}</p>
+              <p className="text-white/70 text-[11px]">{label}</p>
+            </div>
+          ))}
         </div>
       </div>
 
