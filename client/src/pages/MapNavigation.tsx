@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Search, Layers, Navigation, Clock, ChevronRight, MapPin, Zap, ArrowLeft, Star, X } from "lucide-react";
+import { Search, Layers, Navigation, Clock, ChevronRight, MapPin, Zap, ArrowLeft, Star, X, Tag, Phone } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { stores } from "@/data/stores";
+import { promotions } from "@/data/promotions";
 import { malls } from "@/data/malls";
 
 const currentMall = malls[0];
@@ -35,6 +35,61 @@ const typeColors: Record<string, string> = {
   common: "#E8ECF0",
 };
 
+const mockMenus: Record<string, { name: string; price: string; emoji: string }[]> = {
+  "Starbucks": [
+    { name: "Caramel Macchiato", price: "Rp 68.000", emoji: "☕" },
+    { name: "Matcha Latte", price: "Rp 62.000", emoji: "🍵" },
+    { name: "Cold Brew", price: "Rp 72.000", emoji: "🧊" },
+    { name: "Croissant", price: "Rp 38.000", emoji: "🥐" },
+  ],
+  "Kopi Kenangan": [
+    { name: "Kenangan Latte", price: "Rp 32.000", emoji: "☕" },
+    { name: "Aren Latte", price: "Rp 35.000", emoji: "🧋" },
+    { name: "Kopi Susu", price: "Rp 28.000", emoji: "🥛" },
+    { name: "Sandwich", price: "Rp 25.000", emoji: "🥪" },
+  ],
+  "H&M": [
+    { name: "Basic T-Shirt", price: "Rp 149.000", emoji: "👕" },
+    { name: "Slim Jeans", price: "Rp 399.000", emoji: "👖" },
+    { name: "Hoodie", price: "Rp 299.000", emoji: "🧥" },
+    { name: "Sneakers", price: "Rp 449.000", emoji: "👟" },
+  ],
+  "Apple Store": [
+    { name: "iPhone 16 Pro", price: "Rp 21.999.000", emoji: "📱" },
+    { name: "MacBook Air M3", price: "Rp 19.499.000", emoji: "💻" },
+    { name: "AirPods Pro", price: "Rp 4.299.000", emoji: "🎧" },
+    { name: "Apple Watch S10", price: "Rp 8.999.000", emoji: "⌚" },
+  ],
+  "Samsung": [
+    { name: "Galaxy S25 Ultra", price: "Rp 22.999.000", emoji: "📱" },
+    { name: "Galaxy Tab S10", price: "Rp 13.999.000", emoji: "📟" },
+    { name: "Galaxy Buds3", price: "Rp 2.499.000", emoji: "🎧" },
+    { name: "Galaxy Watch 7", price: "Rp 4.499.000", emoji: "⌚" },
+  ],
+  "Food Court": [
+    { name: "Nasi Goreng", price: "Rp 35.000", emoji: "🍛" },
+    { name: "Mie Ayam", price: "Rp 28.000", emoji: "🍜" },
+    { name: "Gado-gado", price: "Rp 25.000", emoji: "🥗" },
+    { name: "Es Teh Manis", price: "Rp 10.000", emoji: "🧃" },
+  ],
+  "Zara": [
+    { name: "Floral Dress", price: "Rp 599.000", emoji: "👗" },
+    { name: "Blazer", price: "Rp 799.000", emoji: "🧥" },
+    { name: "Ankle Boots", price: "Rp 899.000", emoji: "👢" },
+    { name: "Leather Bag", price: "Rp 1.299.000", emoji: "👜" },
+  ],
+};
+
+function isOpenNow(hours: string): boolean {
+  const now = new Date();
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const [open, close] = hours.split(" - ").map((t) => {
+    const [h, m] = t.split(":").map(Number);
+    return h * 60 + (m || 0);
+  });
+  return currentMinutes >= open && currentMinutes <= close;
+}
+
 export default function MapNavigation() {
   const [activeFloor, setActiveFloor] = useState("GF");
   const [searchQuery, setSearchQuery] = useState("");
@@ -50,6 +105,19 @@ export default function MapNavigation() {
     setSelectedStore(store);
     setShowRoute(true);
   };
+
+  const handleRoomClick = (label: string) => {
+    const store = mallStores.find((s) => s.name === label || s.name.startsWith(label));
+    if (store) {
+      setSelectedStore(store);
+      setShowRoute(false);
+    }
+  };
+
+  const storePromos = selectedStore
+    ? promotions.filter((p) => selectedStore.promotionIds.includes(p.id))
+    : [];
+  const menu = selectedStore ? (mockMenus[selectedStore.name] ?? mockMenus[selectedStore.name.split(" ")[0]] ?? []) : [];
 
   return (
     <div className="h-full flex flex-col bg-background">
@@ -132,7 +200,7 @@ export default function MapNavigation() {
       </div>
 
       {/* Map Canvas */}
-      <div className="flex-1 mx-4 mb-2 bg-card border border-card-border rounded-[16px] overflow-hidden relative">
+      <div className="flex-1 mx-4 mb-2 bg-card border border-card-border rounded-[16px] overflow-hidden relative min-h-0">
         <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
           <defs>
             <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
@@ -142,10 +210,11 @@ export default function MapNavigation() {
           <rect width="100" height="100" fill="url(#grid)" />
 
           {mapRooms.map((room) => (
-            <g key={room.id} onClick={() => {
-              const store = mallStores.find((s) => s.name === room.label);
-              if (store) setSelectedStore(store);
-            }}>
+            <g
+              key={room.id}
+              onClick={() => handleRoomClick(room.label)}
+              style={{ cursor: room.type !== "common" ? "pointer" : "default" }}
+            >
               <rect
                 x={room.x}
                 y={room.y}
@@ -153,10 +222,9 @@ export default function MapNavigation() {
                 height={room.h}
                 rx="1.5"
                 fill={typeColors[room.type] || "#E8ECF0"}
-                stroke="white"
-                strokeWidth="0.5"
+                stroke={selectedStore?.name === room.label || selectedStore?.name.startsWith(room.label) ? "#102035" : "white"}
+                strokeWidth={selectedStore?.name === room.label || selectedStore?.name.startsWith(room.label) ? "1" : "0.5"}
                 opacity={0.85}
-                className="cursor-pointer"
               />
               <text
                 x={room.x + room.w / 2}
@@ -211,7 +279,7 @@ export default function MapNavigation() {
           )}
         </div>
 
-        {/* Navigation Route Banner */}
+        {/* Active navigation banner overlay */}
         {showRoute && selectedStore && (
           <div className="absolute bottom-3 left-3 right-3 bg-card/95 backdrop-blur-sm rounded-[16px] p-3 border border-card-border shadow-md">
             <div className="flex items-center gap-2">
@@ -262,38 +330,105 @@ export default function MapNavigation() {
         </div>
       )}
 
-      {/* Selected Store Detail */}
+      {/* Store Detail Bottom Sheet */}
       {selectedStore && !showRoute && (
-        <div className="mx-4 mb-2 bg-card rounded-[16px] border border-card-border p-4 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-[12px] overflow-hidden flex-shrink-0">
+        <div
+          data-testid={`sheet-store-${selectedStore.id}`}
+          className="mx-4 mb-2 bg-card rounded-[20px] border border-card-border shadow-lg overflow-hidden"
+        >
+          {/* Store Header */}
+          <div className="flex items-center gap-3 p-4 border-b border-card-border">
+            <div className="w-14 h-14 rounded-[14px] overflow-hidden flex-shrink-0">
               <img src={selectedStore.image} alt={selectedStore.name} className="w-full h-full object-cover" />
             </div>
-            <div className="flex-1">
-              <p className="font-bold text-[14px]">{selectedStore.name}</p>
+            <div className="flex-1 min-w-0">
+              <p className="font-bold text-[15px] text-foreground">{selectedStore.name}</p>
               <div className="flex items-center gap-2 mt-0.5">
                 <MapPin className="w-3 h-3 text-muted-foreground" />
-                <span className="text-[12px] text-muted-foreground">{selectedStore.floor}</span>
-                <Star className="w-3 h-3 text-[#FFC533] fill-[#FFC533]" />
-                <span className="text-[12px] font-bold">{selectedStore.rating}</span>
+                <span className="text-[12px] text-muted-foreground">{selectedStore.floor} · {selectedStore.unit}</span>
+              </div>
+              <div className="flex items-center gap-3 mt-1.5">
+                {/* Open/closed badge */}
+                <span className={`flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${isOpenNow(selectedStore.openingHours) ? "bg-[#388872]/10 text-[#388872]" : "bg-[#E84040]/10 text-[#E84040]"}`}>
+                  <span className={`w-1.5 h-1.5 rounded-full ${isOpenNow(selectedStore.openingHours) ? "bg-[#388872]" : "bg-[#E84040]"}`} />
+                  {isOpenNow(selectedStore.openingHours) ? "Open" : "Closed"}
+                </span>
+                <div className="flex items-center gap-1">
+                  <Clock className="w-3 h-3 text-muted-foreground" />
+                  <span className="text-[12px] text-muted-foreground">{selectedStore.openingHours}</span>
+                </div>
+                <div className="flex items-center gap-0.5">
+                  <Star className="w-3 h-3 text-[#FFC533] fill-[#FFC533]" />
+                  <span className="text-[12px] font-bold">{selectedStore.rating}</span>
+                </div>
               </div>
             </div>
-            <button onClick={() => setSelectedStore(null)}>
-              <X className="w-5 h-5 text-muted-foreground" />
+            <button
+              data-testid="button-close-sheet"
+              onClick={() => setSelectedStore(null)}
+              className="w-8 h-8 bg-muted rounded-full flex items-center justify-center flex-shrink-0"
+            >
+              <X className="w-4 h-4 text-muted-foreground" />
             </button>
           </div>
-          <div className="flex gap-2 mt-3">
+
+          {/* Menu / Products */}
+          {menu.length > 0 && (
+            <div className="px-4 pt-3 pb-2">
+              <p className="text-[12px] font-bold text-muted-foreground uppercase tracking-wide mb-2">
+                {selectedStore.category === "F&B" ? "Popular Menu" : "Featured Items"}
+              </p>
+              <div className="flex gap-2 overflow-x-auto mobile-scroll pb-1">
+                {menu.map((item, i) => (
+                  <div
+                    key={i}
+                    data-testid={`menu-item-${i}`}
+                    className="flex-shrink-0 w-24 bg-muted rounded-[14px] p-2.5 text-center"
+                  >
+                    <div className="text-[22px] mb-1">{item.emoji}</div>
+                    <p className="text-[11px] font-bold text-foreground leading-tight line-clamp-2">{item.name}</p>
+                    <p className="text-[10px] text-primary font-semibold mt-1">{item.price}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Promotions row */}
+          {storePromos.length > 0 && (
+            <div className="px-4 pt-1 pb-2">
+              <div className="flex items-center gap-2 bg-primary/5 border border-primary/15 rounded-[12px] px-3 py-2">
+                <Tag className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                <p className="text-[12px] text-foreground flex-1">
+                  <span className="font-bold text-primary">{storePromos.length} active promo{storePromos.length > 1 ? "s" : ""}</span>
+                  {" — "}{storePromos[0].discount} off
+                </p>
+                <Link href="/promotions">
+                  <span data-testid="link-store-promotions" className="text-[12px] text-primary font-bold flex items-center gap-0.5">
+                    View <ChevronRight className="w-3 h-3" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {/* Action Buttons */}
+          <div className="flex gap-2 px-4 pb-4 pt-1">
             <button
               data-testid="button-navigate-store"
               onClick={() => setShowRoute(true)}
-              className="flex-1 flex items-center justify-center gap-1.5 bg-[#F9903D] text-white rounded-[12px] py-2.5 text-[13px] font-bold"
+              className="flex-1 flex items-center justify-center gap-1.5 bg-[#F9903D] text-white rounded-[14px] py-3 text-[13px] font-bold shadow-sm"
             >
-              <Navigation className="w-3.5 h-3.5" />
+              <Navigation className="w-4 h-4" />
               Navigate
             </button>
-            <Link href={`/store/${selectedStore.id}`}>
-              <button data-testid="button-store-detail" className="w-10 h-10 bg-muted rounded-[12px] flex items-center justify-center">
-                <ChevronRight className="w-4 h-4 text-foreground" />
+            <Link href={`/store/${selectedStore.id}`} className="flex-1">
+              <button
+                data-testid="button-store-detail"
+                className="w-full flex items-center justify-center gap-1.5 bg-muted text-foreground rounded-[14px] py-3 text-[13px] font-bold"
+              >
+                <ChevronRight className="w-4 h-4" />
+                Full Details
               </button>
             </Link>
           </div>
