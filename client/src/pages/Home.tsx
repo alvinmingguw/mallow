@@ -5,11 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { malls } from "@/data/malls";
 import { promotions } from "@/data/promotions";
 import { myVouchers } from "@/data/vouchers";
-import { getRecommendedPromotions, defaultPreferences } from "@/lib/recommendations";
 import malligenceLogo from "@assets/Malligence_1771683250023.png";
 
 const currentMall = malls[0];
-const recommended = getRecommendedPromotions(defaultPreferences, promotions).slice(0, 5);
+
+// Curated featured order: alternate categories so no 3 beauty promos back-to-back
+const featuredIds = ["p1", "p10", "p2", "p11", "p14"];
+const promoMap = Object.fromEntries(promotions.map((p) => [p.id, p]));
+const recommended = featuredIds.map((id) => promoMap[id]).filter(Boolean);
 
 const quickActions = [
   { icon: Navigation, label: "Navigate", bg: "#F9903D", href: "/map", testId: "quick-navigate" },

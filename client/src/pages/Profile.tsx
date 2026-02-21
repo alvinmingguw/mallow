@@ -6,11 +6,11 @@ import { myVouchers } from "@/data/vouchers";
 import { useToast } from "@/hooks/use-toast";
 
 const userProfile = {
-  name: "Alex Rasyid",
-  email: "alex.rasyid@email.com",
+  name: "Sarah Adillah",
+  email: "sarah.adillah@email.com",
   tier: "Gold Member",
   points: 2840,
-  preferences: ["Fashion", "F&B", "Electronics"],
+  preferences: ["Beauty", "Fashion", "F&B"],
 };
 
 const parkingHistory = [
