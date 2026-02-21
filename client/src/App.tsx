@@ -39,7 +39,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <div className="min-h-screen bg-muted flex justify-center">
-          <div className="w-full max-w-md relative bg-background flex flex-col" style={{ height: "100svh" }}>
+          <div className="w-full max-w-md relative bg-background flex flex-col" style={{ height: "100svh", paddingTop: "env(safe-area-inset-top, 0px)" }}>
             <div className="flex-1 min-h-0 overflow-hidden">
               <Router />
             </div>
