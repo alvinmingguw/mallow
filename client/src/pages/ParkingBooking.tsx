@@ -34,7 +34,7 @@ export default function ParkingBooking() {
 
   const handleConfirm = () => {
     setConfirmed(true);
-    toast({ title: "Parking booked!", description: `Slot ${slots.find(s => s.id === selectedSlot)?.number} at ${mall?.name} confirmed.` });
+    toast({ title: "Parking demo complete", description: `Slot ${slots.find(s => s.id === selectedSlot)?.number} at ${mall?.name}. No real booking was made.` });
   };
 
   if (confirmed) {
@@ -44,8 +44,8 @@ export default function ParkingBooking() {
         <div className="w-20 h-20 bg-[#388872]/10 rounded-full flex items-center justify-center mb-6">
           <CheckCircle2 className="w-10 h-10 text-[#388872]" />
         </div>
-        <h2 className="text-[22px] font-bold text-foreground mb-2">Booking Confirmed!</h2>
-        <p className="text-muted-foreground text-[14px] mb-6">Your parking slot has been reserved successfully.</p>
+        <h2 className="text-[22px] font-bold text-foreground mb-2">Parking demo complete</h2>
+        <p className="text-muted-foreground text-[14px] mb-6">This is a sample reservation. No real parking slot was reserved.</p>
         <div className="w-full bg-card rounded-[16px] border border-card-border p-4 text-left mb-6">
           {[
             { label: "Mall", value: mall?.name },
@@ -81,7 +81,7 @@ export default function ParkingBooking() {
           </Link>
           <div>
             <h1 className="text-[18px] font-bold">Book Parking</h1>
-            <p className="text-[12px] text-muted-foreground">Reserve your spot in advance</p>
+            <p className="text-[12px] text-muted-foreground">Walk through a sample reservation</p>
           </div>
         </div>
 
@@ -336,7 +336,7 @@ export default function ParkingBooking() {
           <div className="flex gap-3">
             <button data-testid="button-step-back-3" onClick={() => setStep(2)} className="flex-1 py-3.5 rounded-[16px] border border-card-border font-bold text-[14px]">Back</button>
             <button data-testid="button-confirm-parking" onClick={handleConfirm} className="flex-1 py-3.5 rounded-[16px] bg-primary text-white font-bold text-[14px] shadow-sm">
-              Confirm Booking
+              Finish demo
             </button>
           </div>
         </div>

@@ -1,4 +1,6 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Link, useLocation } from "wouter";
+import { Home as HomeIcon, Compass, MapPin, Car, Ticket, Tag, User } from "lucide-react";
+import "./mallow.css";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -34,17 +36,37 @@ function Router() {
   );
 }
 
+
+const desktopLinks = [
+  { href: "/", name: "Home", Icon: HomeIcon },
+  { href: "/discover", name: "Mall directory", Icon: MapPin },
+  { href: "/map", name: "Navigate", Icon: Compass },
+  { href: "/parking", name: "Parking", Icon: Car },
+  { href: "/vouchers", name: "Vouchers", Icon: Ticket },
+  { href: "/promotions", name: "Offers", Icon: Tag },
+  { href: "/profile", name: "Account", Icon: User },
+];
+
 function App() {
+  const [location] = useLocation();
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="min-h-screen bg-muted flex justify-center">
-          <div className="w-full max-w-md relative bg-background flex flex-col" style={{ height: "100svh", paddingTop: "env(safe-area-inset-top, 0px)" }}>
-            <div className="flex-1 min-h-0 overflow-hidden">
-              <Router />
-            </div>
-            <BottomNav />
-          </div>
+        <div className="mallow-app">
+          <aside className="mallow-desktop-side">
+            <Link href="/" className="mallow-brand">Malligence</Link>
+            <nav aria-label="Desktop navigation">
+              {desktopLinks.map(({ href, name, Icon }) => {
+                const selected = location === href || (href !== "/" && location.startsWith(href + "/")) ||
+                  (href === "/discover" && /^\/(mall|store)\//.test(location));
+                return <Link key={href} href={href} aria-current={selected ? "page" : undefined}><Icon size={18} aria-hidden="true" />{name}</Link>;
+              })}
+            </nav>
+            <p className="mallow-side-meta">JAKARTA · CONCEPT EDITION</p>
+          </aside>
+          <div className="mallow-preview-bar"><b>Prototype preview</b><span>Sample data · no real bookings or payments</span></div>
+          <main className="mallow-main" id="mallow-main"><Router /></main>
+          <div className="mallow-mobile-nav"><BottomNav /></div>
         </div>
         <Toaster />
       </TooltipProvider>

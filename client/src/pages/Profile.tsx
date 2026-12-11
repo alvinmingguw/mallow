@@ -6,8 +6,8 @@ import { myVouchers } from "@/data/vouchers";
 import { useToast } from "@/hooks/use-toast";
 
 const userProfile = {
-  name: "Sarah Adillah",
-  email: "sarah.adillah@email.com",
+  name: "Demo Member",
+  email: "demo@example.invalid",
   tier: "Gold Member",
   points: 2840,
   preferences: ["Beauty", "Fashion", "F&B"],
@@ -32,7 +32,7 @@ export default function Profile() {
   };
 
   const handleSave = () => {
-    toast({ title: "Preferences saved", description: "Your profile has been updated." });
+    toast({ title: "Preferences saved", description: "Only this demo session is updated." });
     setActiveSection(null);
   };
 
@@ -179,7 +179,7 @@ export default function Profile() {
         {sectionItems.map((section, idx) => (
           <div key={section.id}>
             <button
-              data-testid={`section-${section.id}`}
+              data-testid={`section-${section.id}`} aria-expanded={activeSection === section.id}
               onClick={() => setActiveSection(prev => prev === section.id ? null : section.id)}
               className="w-full flex items-center justify-between px-4 py-4"
             >
@@ -235,12 +235,12 @@ export default function Profile() {
         <button
           data-testid="button-logout"
           className="w-full flex items-center gap-3 bg-[#E84040]/8 border border-[#E84040]/20 rounded-[16px] px-4 py-4"
-          onClick={() => toast({ title: "Logged out", description: "See you next time!" })}
+          onClick={() => { setPreferences(userProfile.preferences); setNotifications({ promotions: true, parking: true, vouchers: false }); setActiveSection(null); toast({ title: "Demo preferences reset" }); }}
         >
           <div className="w-9 h-9 bg-[#E84040]/10 rounded-[12px] flex items-center justify-center">
             <LogOut className="w-4 h-4 text-[#E84040]" />
           </div>
-          <p className="font-bold text-[14px] text-[#E84040]">Log Out</p>
+          <p className="font-bold text-[14px] text-[#E84040]">Reset demo preferences</p>
         </button>
       </div>
     </div>

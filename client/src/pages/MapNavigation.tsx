@@ -348,7 +348,7 @@ export default function MapNavigation() {
           </button>
         ))}
         <div className="ml-auto flex items-center gap-2 flex-wrap justify-end">
-          {[...new Set(mapRooms.filter(r => r.floor === activeFloor && r.type !== "common").map(r => r.type))].map((type) => (
+          {Array.from(new Set(mapRooms.filter(r => r.floor === activeFloor && r.type !== "common").map(r => r.type))).map((type) => (
             <div key={type} className="flex items-center gap-1">
               <div className="w-2 h-2 rounded-sm flex-shrink-0" style={{ backgroundColor: typeColors[type] }} />
               <span className="text-[9px] text-muted-foreground capitalize font-semibold">{type === "fnb" ? "F&B" : type}</span>
