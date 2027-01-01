@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { Link } from "wouter";
 import { Search, MapPin, Star, Clock, Car, Tag, ChevronRight, SlidersHorizontal, Store } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -17,6 +17,14 @@ const mallAccentColors = ["#3483E9", "#F9903D", "#388872", "#FFC533"];
 export default function DiscoverMalls() {
   const [search, setSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
+  const motionFilter=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const root=motionFilter.current,marker=root?.querySelector<HTMLElement>(".mallow-motion-marker");
+    if(!root||!marker)return;
+    const refresh=()=>{const button=root.querySelector<HTMLElement>("[aria-pressed=true]");if(!button)return;const a=root.getBoundingClientRect(),b=button.getBoundingClientRect();marker.style.width=b.width+"px";marker.style.transform="translate("+(b.left-a.left+root.scrollLeft-root.clientLeft)+"px,"+(b.bottom-a.top+root.scrollTop-root.clientTop-2)+"px)";marker.hidden=false};
+    refresh();const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(refresh):null;observer?.observe(root);root.querySelectorAll("button").forEach(button=>observer?.observe(button));
+    return()=>observer?.disconnect();
+  },[activeFilter]);
 
   const filtered = malls.filter((mall) => {
     const matchSearch =
@@ -56,11 +64,11 @@ export default function DiscoverMalls() {
         </div>
 
         {/* Filter chips */}
-        <div className="flex gap-2 mt-3 overflow-x-auto mobile-scroll pb-1">
+        <div ref={motionFilter} className="mallow-motion-tabs flex gap-2 mt-3 overflow-x-auto mobile-scroll pb-1">
           {filterOptions.map((filter) => (
             <button
               key={filter.id}
-              data-testid={`filter-${filter.id}`}
+              aria-pressed={activeFilter===filter.id} data-testid={`filter-${filter.id}`}
               onClick={() => setActiveFilter(filter.id)}
               className={`flex-shrink-0 px-4 py-1.5 rounded-full text-[13px] font-semibold transition-all ${
                 activeFilter === filter.id
@@ -71,6 +79,7 @@ export default function DiscoverMalls() {
               {filter.label}
             </button>
           ))}
+          <span className="mallow-motion-marker" aria-hidden="true" hidden />
         </div>
       </div>
 

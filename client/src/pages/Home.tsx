@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowDownRight, ArrowRight, Bell, Car, ChevronDown, Compass, MapPin, Store, Ticket } from "lucide-react";
 import { malls } from "@/data/malls";
@@ -14,9 +14,17 @@ const quickActions = [
   { icon: Store, label: "Stores", detail: "Explore the directory", href: "/discover", testId: "quick-discover" },
 ];
 
+function MallPhoto({src}:{src:string}) {
+  const ref=useRef<HTMLImageElement>(null),[loaded,setLoaded]=useState(false);
+  useEffect(()=>{if(ref.current?.complete)setLoaded(true)},[src]);
+  return <img ref={ref} src={src} alt="" loading="lazy" data-motion-loading={!loaded} onLoad={()=>setLoaded(true)} onError={()=>setLoaded(true)} />;
+}
 export default function Home() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [mallIndex, setMallIndex] = useState(0);
+  const [quickMall,setQuickMall]=useState<string|null>(null);
+  const swipe=useRef<{id:number;x:number;y:number;mall:string}|null>(null);
+  const suppress=useRef(false);
   const currentMall = malls[mallIndex] ?? malls[0];
   const balance = myVouchers.filter(v => !v.used).reduce((sum, v) => sum + v.value, 0);
   return (
@@ -68,8 +76,12 @@ export default function Home() {
         <section className="mallow-section" aria-labelledby="mallow-malls">
           <div className="mallow-section-top"><div><p className="mallow-index">02 / MALL DIRECTORY</p><h2 id="mallow-malls">Choose your stop.</h2></div><Link href="/discover" data-testid="link-all-malls">All malls <ArrowRight size={15} /></Link></div>
           <div className="mallow-malls">
-            {malls.map(mall => <Link href={`/mall/${mall.id}`} data-testid={`card-mall-home-${mall.id}`} className="mallow-mall" key={mall.id}>
-              <img src={mall.image} alt="" loading="lazy" />
+            {malls.map(mall => <Link href={`/mall/${mall.id}`} data-testid={`card-mall-home-${mall.id}`} className="mallow-mall mallow-motion-swipe" key={mall.id} data-motion-revealed={quickMall===String(mall.id)}
+                onPointerDown={e=>{suppress.current=false;swipe.current=e.pointerType==="touch"&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY,mall:String(mall.id)}:null}}
+                onPointerCancel={()=>{swipe.current=null}}
+                onPointerUp={e=>{const a=swipe.current;swipe.current=null;if(!a||a.id!==e.pointerId||a.mall!==String(mall.id))return;const dx=e.clientX-a.x,dy=e.clientY-a.y;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5)return;suppress.current=true;setQuickMall(dx<0?a.mall:null)}}
+                onClickCapture={e=>{if(suppress.current&&e.detail!==0){e.preventDefault();e.stopPropagation();suppress.current=false}}}>
+              <MallPhoto src={mall.image} />
               <div><small>{mall.location} · {mall.distance}</small><strong>{mall.name}</strong></div><ArrowRight size={17} aria-hidden="true" />
             </Link>)}
           </div>

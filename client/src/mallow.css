@@ -74,3 +74,17 @@
 @media(max-width:700px){.mallow-hero{grid-template-columns:1fr}.mallow-hero-copy{padding:21px 20px}.mallow-hero h1{font-size:clamp(44px,9vw,61px);line-height:.86}.mallow-hero-photo{min-height:151px;max-height:215px;aspect-ratio:2.0}.mallow-malls{grid-template-columns:repeat(2,minmax(0,1fr))}.mallow-promotions{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(135px,45%);overflow:auto;scroll-snap-type:x proximity;padding-bottom:7px}.mallow-promo{scroll-snap-align:start}.mallow-shortcut-arrow{display:none}}
 @media(max-width:365px){.mallow-edition{font-size:8px;letter-spacing:.05em}.mallow-shortcut{gap:7px;padding:8px}.mallow-shortcut-icon{width:29px;height:29px}.mallow-shortcut-icon svg{width:16px}.mallow-shortcut strong{font-size:12px}.mallow-shortcut small{font-size:10px}.mallow-utilities a{padding:8px;gap:6px}.mallow-utilities strong{font-size:12px}.mallow-utilities a>svg:first-child{width:17px}}
 @media(prefers-reduced-motion:reduce){.mallow-app *, .mallow-app *::before,.mallow-app *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Lightweight motion on existing concept controls; no fake waiting for static data. */
+.mallow-motion-tabs{position:relative}
+.mallow-motion-marker{position:absolute;inset:0 auto auto 0;height:2px;border-radius:2px;background:var(--ml-plum);pointer-events:none;transition:transform 200ms cubic-bezier(.2,.7,.3,1),width 200ms ease}
+.mallow-motion-marker[hidden]{display:none!important}
+.mallow-cta,.mallow-shortcut{transition:transform 160ms ease,background-color 160ms ease}
+@media (hover:hover) and (pointer:fine){.mallow-cta:hover,.mallow-shortcut:hover{transform:scale(1.025)}}
+.mallow-cta:focus-visible,.mallow-shortcut:focus-visible{transform:scale(1.025)}
+.mallow-motion-swipe{touch-action:pan-y}
+.mallow-motion-swipe[data-motion-revealed=true] > svg:last-child{background:var(--ml-lilac);outline:2px solid var(--ml-plum);outline-offset:3px;border-radius:4px;animation:mall-reveal .18s ease-out}
+@keyframes mall-reveal{from{transform:translateX(7px);opacity:.65}to{transform:none;opacity:1}}
+.mallow-mall>img[data-motion-loading=true]{background:var(--ml-lilac);animation:mall-photo-pulse 1.25s alternate infinite ease-in-out}
+@keyframes mall-photo-pulse{from{opacity:.52}to{opacity:.82}}
+@media(prefers-reduced-motion:reduce){.mallow-cta,.mallow-shortcut,.mallow-motion-marker{transition:none!important}.mallow-cta,.mallow-shortcut{transform:none!important}.mallow-motion-swipe[data-motion-revealed=true]>svg,.mallow-mall>img[data-motion-loading=true]{animation:none}}
