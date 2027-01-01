@@ -1,3 +1,5 @@
+import { minify } from 'html-minifier-terser';
+import type { Plugin } from 'vite';
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
@@ -5,6 +7,7 @@ import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 export default defineConfig({
   plugins: [
+    compactProductionHtml(),
     react(),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== "production" &&
@@ -28,6 +31,7 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname, "client"),
   build: {
+    sourcemap: false,
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
   },
@@ -38,3 +42,8 @@ export default defineConfig({
     },
   },
 });
+
+// Preserve inline text separators and raw script/JSON bodies; Vite handles JS and CSS bundles.
+function compactProductionHtml(): Plugin {
+  return {name:'compact-production-html',apply:'build',transformIndexHtml:{order:'post',handler:html=>minify(html,{collapseWhitespace:true,conservativeCollapse:true,removeComments:true})}};
+}
